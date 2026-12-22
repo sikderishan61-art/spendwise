@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpendWise</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>SpendWise</div>
+  <nav id="tabs">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="history">History</button>
+    <button data-view="analytics">Analytics</button>
+  </nav>
+  <div class="tools">
+    <input type="month" id="month" aria-label="Month">
+    <select id="currency" aria-label="Currency">
+      <option>৳</option><option>$</option><option>€</option><option>£</option><option>₹</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <section id="dashboard" class="view">
+    <div class="stats">
+      <article class="card"><h3>Spent this month</h3><p class="big" id="spent"></p></article>
+      <article class="card"><h3>Budget left</h3><p class="big" id="left"></p></article>
+      <article class="card"><h3>Daily average</h3><p class="big" id="average"></p></article>
+    </div>
+    <article class="card">
+      <div class="row"><h2>Budget</h2><span id="budgetText" class="muted"></span></div>
+      <div class="bar"><i id="budgetBar"></i></div>
+      <form id="budgetForm" class="inline">
+        <input type="number" id="budgetInput" min="0" step="0.01" placeholder="Monthly budget" aria-label="Monthly budget">
+        <button>Save budget</button>
+      </form>
+    </article>
+    <div class="cols">
+      <article class="card">
+        <h2 id="formTitle">Add expense</h2>
+        <form id="expenseForm" class="stack">
+          <input type="number" id="amount" min="0.01" step="0.01" placeholder="Amount" aria-label="Amount" required>
+          <select id="category" aria-label="Category"></select>
+          <input type="date" id="date" aria-label="Date" required>
+          <input type="text" id="note" maxlength="80" placeholder="Note (optional)" aria-label="Note">
+          <button id="submit">Add expense</button>
+          <button type="button" id="cancel" class="ghost" hidden>Cancel edit</button>
+        </form>
+      </article>
+      <article class="card">
+        <h2>Insights</h2>
+        <ul id="insights"></ul>
+        <button type="button" id="demo" class="ghost">Load demo data</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="history" class="view" hidden>
+    <article class="card">
+      <div class="row">
+        <h2>Transaction history</h2>
+        <button type="button" id="export" class="ghost">Export CSV</button>
+      </div>
+      <div class="inline">
+        <input type="search" id="search" placeholder="Search notes" aria-label="Search notes">
+        <select id="filter" aria-label="Filter by category"></select>
+      </div>
+      <ul id="list" class="list"></ul>
+    </article>
+  </section>
+
+  <section id="analytics" class="view" hidden>
+    <div class="cols">
+      <article class="card">
+        <h2>By category</h2>
+        <div id="donut"></div>
+        <ul id="legend" class="legend"></ul>
+      </article>
+      <article class="card">
+        <h2>Last 6 months</h2>
+        <div id="trend"></div>
+        <p id="trendNote" class="muted">Select a bar to open that month.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
